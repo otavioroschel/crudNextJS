@@ -1,0 +1,25 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+// Tiramos o env() para o Prisma 6 não bloquear a leitura
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+// Model limpa, sem os @db.VarChar do MySQL e sem Enum
+model animais {
+  id                Int      @id @default(autoincrement())
+  nome              String
+  especie           String
+  porte             String
+  idade_estimada    Int?
+  sexo              String
+  foto              String?
+  castrado          Boolean? @default(false)
+  vacinado          Boolean? @default(false)
+  fiv_felv_negativo Boolean?
+  status_adocao     String?  @default("DISPONIVEL")
+  criado_em         DateTime @default(now())
+}
